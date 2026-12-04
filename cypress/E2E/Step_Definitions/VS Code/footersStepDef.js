@@ -1,5 +1,5 @@
 import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
-import vs_objects from '../Page_Objects/vsObjects'
+import vs_objects from '../../Page_Objects/VS Code/vsObjects'
 
 
 Then(`Footer navigation elements should be visible`, () => {

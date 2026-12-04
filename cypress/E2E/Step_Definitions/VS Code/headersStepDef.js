@@ -1,5 +1,5 @@
 import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
-import vs_objects from '../Page_Objects/vsObjects'
+import vs_objects from '../../Page_Objects/VS Code/vsObjects'
 
 Given(`I navigate to VS Code home page`, () => {
     // [Given] Sets up the initial state of the system.
