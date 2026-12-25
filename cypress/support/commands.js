@@ -33,6 +33,12 @@
 Cypress.Commands.add('loginByApi', (email, password) => {
   const baseUrl = 'https://demowebshop.tricentis.com';
 
+  if (!email || !password) {
+    throw new Error(
+      'Missing Demo Web Shop credentials. Configure DWS_EMAIL and DWS_PASSWORD in cypress.env.json.'
+    );
+  }
+
   // cy.session() sauvegarde les cookies, le localStorage et le sessionStorage
   // associés à la clé unique ['demowebshop-user', email].
   // Si la session existe déjà et passe la fonction validate(), Cypress la restaure

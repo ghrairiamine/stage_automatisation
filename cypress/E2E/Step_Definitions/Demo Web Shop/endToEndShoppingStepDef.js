@@ -2,11 +2,8 @@ import endToEndShoppingPageObjects from '../../Page_Objects/Demo Web Shop/endToE
 var { Given, When, Then, DataTable } = require('@badeball/cypress-cucumber-preprocessor');
 
 Given('I am logged in via API session cookie', () => {
-  cy.env(['DWS_EMAIL', 'DWS_PASSWORD']).then(({ DWS_EMAIL, DWS_PASSWORD } = {}) => {
-    cy.loginByApi(
-      DWS_EMAIL,
-      DWS_PASSWORD
-    );
+  cy.env(['DWS_EMAIL', 'DWS_PASSWORD']).then((env) => {
+    cy.loginByApi(env.DWS_EMAIL, env.DWS_PASSWORD);
   });
 });
 
