@@ -97,7 +97,6 @@ Cypress.Commands.add('loginByApi', (email, password) => {
             method: 'GET',
             url: `${baseUrl}/customer/info`,
             failOnStatusCode: false,
-            followRedirect: false,
           }).then((customerRes) => {
             expect(customerRes.status).to.eq(200);
             expect(customerRes.body).to.include(email);
@@ -118,7 +117,6 @@ Cypress.Commands.add('loginByApi', (email, password) => {
           method: 'GET',
           url: `${baseUrl}/customer/info`,
           failOnStatusCode: false,
-          followRedirect: false,
         }).then((customerRes) => {
           expect(customerRes.status).to.eq(200);
           expect(customerRes.body).to.include(email);
