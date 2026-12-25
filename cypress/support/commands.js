@@ -43,7 +43,8 @@ Cypress.Commands.add('loginByApi', (email, password) => {
       // ----------------------------------------------------------------------
       // ÉTAPE 1 : Requête GET sur /login
       // Pourquoi : Le formulaire ASP.NET MVC de Demo Web Shop est protégé
-      // contre les attaques CSRF par un jeton caché (__RequestVerificationToken).
+      // contre les attaques CSRF par un jeton caché (
+      // __RequestVerificationToken).
       // Ce GET charge le HTML de la page pour lire ce jeton et initialise
       // les premiers cookies de session (ex. ASP.NET_SessionId, Nop.customer).
       // ----------------------------------------------------------------------
