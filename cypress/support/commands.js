@@ -90,19 +90,40 @@ Cypress.Commands.add('loginByApi', (email, password) => {
         }).then((postRes) => {
           // Vérification que le serveur a bien accepté la requête (200 OK ou 302 Redirect)
           expect(postRes.status).to.be.oneOf([200, 302]);
+
+          // Vérifie l'authentification sur une page réservée aux utilisateurs connectés.
+          // Une redirection vers /login signifie que les cookies ne sont pas valides.
+          cy.request({
+            method: 'GET',
+            url: `${baseUrl}/customer/info`,
+            failOnStatusCode: false,
+            followRedirect: false,
+          }).then((customerRes) => {
+            expect(customerRes.status).to.eq(200);
+            expect(customerRes.body).to.include(email);
+          });
         });
       });
     },
     {
       // ----------------------------------------------------------------------
       // ÉTAPE 3 : Validation du cache de session (validate)
-      // Pourquoi : Avant de réutiliser une session en cache, Cypress exécute
-      // cette vérification. Si le cookie a expiré côté serveur, 'Log out' sera
-      // absent : validate() échoue volontairement et Cypress relance alors
-      // automatiquement les étapes 1 et 2 pour recréer une session neuve.
+      // Pourquoi : Avant de réutiliser une session en cache, vérifier une page
+      // réservée au compte connecté évite les faux échecs liés au rendu de l'accueil.
+      // Si les cookies ont expiré ou la session a été déconnectée, validate() échoue
+      // et Cypress recrée automatiquement une nouvelle session.
       // ----------------------------------------------------------------------
       validate() {
-        cy.request(`${baseUrl}/`).its('body').should('include', 'Log out');
+        cy.request({
+          method: 'GET',
+          url: `${baseUrl}/customer/info`,
+          failOnStatusCode: false,
+          followRedirect: false,
+        }).then((customerRes) => {
+          expect(customerRes.status).to.eq(200);
+          expect(customerRes.body).to.include(email);
+          expect(customerRes.body).to.include('Log out');
+        });
       },
     }
   );
